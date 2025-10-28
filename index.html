@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AppDost - Transform Your Ideas Into Digital Reality</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #e0e7ff, #f3e8ff, #e0f2fe, #fef9c3);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+    .btn {
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Floating chat button */
+    .chat-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #4f46e5;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      z-index: 60;
+    }
+
+    .chat-btn:hover {
+      background-color: #4338ca;
+      transform: scale(1.1);
+    }
+
+    /* Chat modal */
+    .chat-modal {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 350px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      z-index: 70;
+    }
+
+    .chat-header {
+      background-color: #4f46e5;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 15px;
+      height: 300px;
+      overflow-y: auto;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    .chat-input input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      outline: none;
+    }
+
+    .chat-input button {
+      background-color: #4f46e5;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 0 0 20px 0;
+      cursor: pointer;
+    }
+
+    .chat-message {
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      max-width: 80%;
+      font-size: 0.9rem;
+    }
+
+    .user-msg {
+      background-color: #4f46e5;
+      color: white;
+      align-self: flex-end;
+      margin-left: auto;
+    }
+
+    .bot-msg {
+      background-color: #f3f4f6;
+      color: #333;
+      align-self: flex-start;
+    }
+  </style>
+</head>
+
+<body class="text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center px-6 md:px-12 py-5 bg-white/70 backdrop-blur-md shadow-md fixed w-full z-50">
+    <h1 class="text-2xl md:text-3xl font-bold text-indigo-600">AppDost</h1>
+    <ul class="hidden md:flex space-x-8 font-medium">
+      <li><a href="#home" class="hover:text-indigo-500">Home</a></li>
+      <li><a href="#services" class="hover:text-indigo-500">Services</a></li>
+      <li><a href="#ai-tools" class="hover:text-indigo-500">AI Tools</a></li>
+      <li><a href="#contact" class="hover:text-indigo-500">Contact</a></li>
+    </ul>
+    <button class="btn bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+      Get Consultation
+    </button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="pt-32 md:flex items-center justify-between px-6 md:px-20">
+    <div class="md:w-1/2 space-y-5" data-aos="fade-right">
+      <span class="bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full text-sm font-medium">
+        🚀 Complete IT Solution Provider Since 2025
+      </span>
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+        Transform Your <span class="text-indigo-600">Ideas Into Digital Reality</span>
+      </h1>
+      <p class="text-gray-600">
+        Your trusted partner for comprehensive IT solutions. From mobile apps to enterprise software, we bring innovation and excellence to every project.
+      </p>
+      <div class="flex space-x-4 flex-wrap">
+        <button class="btn bg-indigo-600 text-white px-5 py-3 rounded-lg hover:bg-indigo-700">Explore Our Services</button>
+        <button class="btn border border-indigo-600 text-indigo-600 px-5 py-3 rounded-lg hover:bg-indigo-600 hover:text-white">Free Consultation</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-sm text-gray-600 pt-4">
+        <span>✅ 100% Client Satisfaction</span>
+        <span>🔒 Secure & Scalable</span>
+        <span>💬 24/7 Support</span>
+      </div>
+    </div>
+
+    <!-- Right Side Cards -->
+    <div class="md:w-1/2 relative mt-10 md:mt-0 flex justify-center" data-aos="fade-left">
+      <div class="card absolute bg-white shadow-xl rounded-2xl px-6 py-4 top-10 left-5">
+        <h3 class="font-semibold text-indigo-600">Web Development</h3>
+        <p class="text-sm">+10 Projects</p>
+      </div>
+      <div class="card absolute bg-white shadow-xl rounded-2xl px-6 py-4 bottom-10 right-5">
+        <h3 class="font-semibold text-indigo-600">Mobile Apps</h3>
+        <p class="text-sm">+4 Apps</p>
+      </div>
+      <div class="card absolute bg-white shadow-xl rounded-2xl px-6 py-4 bottom-32 left-16">
+        <h3 class="font-semibold text-indigo-600">Fast Delivery</h3>
+        <p class="text-sm">On Time</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="mt-40 px-6 md:px-20 text-center" data-aos="fade-up">
+    <h2 class="text-3xl font-bold mb-8 text-indigo-600">Our Core Services</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="card bg-white p-6 rounded-2xl shadow-md">
+        <h3 class="text-xl font-semibold text-indigo-600 mb-2">Web Development</h3>
+        <p class="text-gray-600">We build responsive, scalable, and fast web apps using modern technologies.</p>
+      </div>
+      <div class="card bg-white p-6 rounded-2xl shadow-md">
+        <h3 class="text-xl font-semibold text-indigo-600 mb-2">Mobile Apps</h3>
+        <p class="text-gray-600">Our mobile solutions bring seamless experience across Android & iOS.</p>
+      </div>
+      <div class="card bg-white p-6 rounded-2xl shadow-md">
+        <h3 class="text-xl font-semibold text-indigo-600 mb-2">UI/UX Design</h3>
+        <p class="text-gray-600">We craft visually appealing and user-friendly interfaces to engage users.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Tools Assistance Section -->
+  <section id="ai-tools" class="mt-40 px-6 md:px-20 text-center" data-aos="fade-up">
+    <h2 class="text-3xl font-bold mb-8 text-indigo-600">AI-Powered Assistance</h2>
+    <p class="text-gray-700 max-w-3xl mx-auto mb-12">
+      At <span class="font-semibold text-indigo-600">AppDost</span>, we embrace the future of technology by integrating
+      <span class="font-semibold">AI tools</span> into our workflow. You may also use AI tools for assistance — from content generation and
+      code optimization to design ideation and process automation.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="card bg-white p-6 rounded-2xl shadow-md" data-aos="zoom-in">
+        <h3 class="text-xl font-semibold text-indigo-600 mb-2">🤖 Smart Development</h3>
+        <p class="text-gray-600">We use AI to write cleaner, optimized code faster and reduce development time.</p>
+      </div>
+
+      <div class="card bg-white p-6 rounded-2xl shadow-md" data-aos="zoom-in" data-aos-delay="100">
+        <h3 class="text-xl font-semibold text-indigo-600 mb-2">🎨 AI Design Support</h3>
+        <p class="text-gray-600">Leverage AI-assisted design tools for wireframes, UX concepts, and branding ideas.</p>
+      </div>
+
+      <div class="card bg-white p-6 rounded-2xl shadow-md" data-aos="zoom-in" data-aos-delay="200">
+        <h3 class="text-xl font-semibold text-indigo-600 mb-2">💡 Automation & Insights</h3>
+        <p class="text-gray-600">AI helps us analyze data, automate workflows, and generate valuable business insights.</p>
+      </div>
+    </div>
+
+    <div class="mt-12">
+      <button id="openModalBtn" class="btn bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700">
+        Learn More About Our AI Integration
+      </button>
+    </div>
+  </section>
+
+  <!-- Modal (Hidden by default) -->
+  <div id="aiModal" class="fixed inset-0 bg-black/50 hidden justify-center items-center z-50">
+    <div class="bg-white rounded-2xl shadow-2xl w-11/12 md:w-1/2 p-8 relative">
+      <button id="closeModalBtn" class="absolute top-4 right-4 text-gray-500 hover:text-indigo-600 text-2xl font-bold">&times;</button>
+      
+      <h3 class="text-2xl font-bold text-indigo-600 mb-4">AI Integration at AppDost</h3>
+      <p class="text-gray-700 mb-4">
+        We integrate AI into every stage of our development lifecycle — from intelligent code suggestions and automated
+        testing to natural language interfaces and predictive analytics. These tools empower our team to deliver faster,
+        smarter, and more innovative solutions for our clients.
+      </p>
+      <ul class="text-left text-gray-600 list-disc list-inside mb-6">
+        <li>AI-driven content generation and optimization</li>
+        <li>Chatbot integration and natural language processing</li>
+        <li>Predictive analytics and data visualization</li>
+        <li>Automated QA and smart debugging</li>
+      </ul>
+      <button id="closeModalBtn2" class="btn bg-indigo-600 text-white px-5 py-2 rounded-lg hover:bg-indigo-700">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating AI Chat Assistant -->
+  <div class="chat-btn" id="chatBtn">💬</div>
+
+  <div class="chat-modal" id="chatModal">
+    <div class="chat-header">AppDost AI Assistant</div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-message bot-msg">👋 Hi! I'm your AI assistant. How can I help you today?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Type a message..." />
+      <button id="sendBtn">➤</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="contact" class="text-center py-8 text-gray-600 mt-20 bg-white/70 backdrop-blur-md">
+    <p>📧 hr@appdost.in</p>
+    <p class="mt-2">© 2025 AppDost. All Rights Reserved.</p>
+  </footer>
+
+  <!-- AOS Script -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    // Modal Logic
+    const modal = document.getElementById('aiModal');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const closeModalBtns = [document.getElementById('closeModalBtn'), document.getElementById('closeModalBtn2')];
+
+    openModalBtn.addEventListener('click', () => modal.classList.replace('hidden', 'flex'));
+    closeModalBtns.forEach(btn => btn.addEventListener('click', () => modal.classList.replace('flex', 'hidden')));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.replace('flex', 'hidden'); });
+
+    // Chat Assistant Logic
+    const chatBtn = document.getElementById('chatBtn');
+    const chatModal = document.getElementById('chatModal');
+    const sendBtn = document.getElementById('sendBtn');
+    const userInput = document.getElementById('userInput');
+    const chatBody = document.getElementById('chatBody');
+
+    chatBtn.addEventListener('click', () => {
+      chatModal.style.display = chatModal.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', e => { if (e.key === 'Enter') sendMessage(); });
+
+    function sendMessage() {
+      const message = userInput.value.trim();
+      if (message === '') return;
+      const userMsg = document.createElement('div');
+      userMsg.className = 'chat-message user-msg';
+      userMsg.textContent = message;
+      chatBody.appendChild(userMsg);
+
+      userInput.value = '';
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      // Fake AI response
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'chat-message bot-msg';
+        botMsg.textContent = "🤖 That's interesting! I'm here to assist you with AppDost services.";
+        chatBody.appendChild(botMsg);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }, 800);
+    }
+  </script>
+</body>
+</html>
